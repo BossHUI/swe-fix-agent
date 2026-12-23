@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swe-fix-agent"
+version = "0.1.0"
+description = "Repo-level autonomous bug-fixing agent powered by symbol indexing and execution feedback loop"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Guanghui Xue" }]
+keywords = ["ai-agent", "swe-agent", "code-fixing", "llm", "ast", "automation"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Bug Tracking",
+]
+dependencies = [
+    "tree-sitter>=0.21.0",
+    "tree-sitter-languages>=1.10.0",
+    "networkx>=3.0",
+    "pyyaml>=6.0",
+    "openai>=1.0.0",
+    "rich>=13.0.0",
+    "click>=8.1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-cov", "black", "ruff"]
+docker = ["docker>=6.0"]
+
+[project.scripts]
+swe-fix = "swe_fix_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py39"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+norecursedirs = ["fixtures", ".git", "build", "dist"]
+filterwarnings = ["ignore::pytest.PytestCollectionWarning"]

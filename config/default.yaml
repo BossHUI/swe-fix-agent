@@ -1,0 +1,53 @@
+# SWE-Fix-Agent default configuration
+
+# LLM settings
+llm:
+  # OpenAI-compatible endpoint. Override with env LLM_BASE_URL
+  base_url: null
+  api_key: null
+  # Model used for repair decisions (large model)
+  model: "gpt-4o"
+  # Small model used for cheap diagnosis (set null to reuse main model)
+  small_model: null
+  temperature: 0.2
+  max_tokens: 2048
+  request_timeout: 120
+
+# Agent loop settings
+agent:
+  # Number of candidate patches sampled per iteration (Best-of-N)
+  num_candidates: 5
+  # Maximum repair iterations before fallback
+  max_iterations: 4
+  # Token budget hard stop per task
+  token_budget: 60000
+  # Patch similarity threshold above which a loop is considered stuck
+  stuck_similarity: 0.8
+
+# Code indexing settings
+indexer:
+  # File extensions to parse
+  extensions: [".py"]
+  # Directories to ignore
+  ignore_dirs: [".git", "__pycache__", "node_modules", ".venv", "venv", "build", "dist", ".tox"]
+  # Upstream (callers) depth when pruning context
+  caller_depth: 2
+  # Downstream (callees) depth when pruning context
+  callee_depth: 1
+
+# Test runner settings
+runner:
+  framework: "pytest"
+  # Run tests inside docker if true, else locally
+  use_docker: false
+  docker_image: "python:3.11-slim"
+  # Per-test timeout in seconds
+  timeout: 120
+  # Extra pytest args
+  extra_args: "-x -q"
+
+# Scoring weights for candidate selection
+scoring:
+  test_pass_weight: 0.6
+  similarity_weight: 0.25
+  scope_weight: 0.15
